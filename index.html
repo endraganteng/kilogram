@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasir Eceran per Kg</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="card" aria-labelledby="title">
+      <h1 id="title">Kasir Eceran per Kilogram</h1>
+      <p class="subtitle">Hitung berat otomatis dari harga per kg dan nominal uang.</p>
+
+      <form class="form" autocomplete="off">
+        <label for="itemSearch">Cari barang</label>
+        <input
+          id="itemSearch"
+          name="itemSearch"
+          type="text"
+          autocomplete="off"
+          placeholder="Ketik nama barang..."
+        >
+        <div id="searchDropdown" class="searchDropdown" role="listbox" aria-label="Hasil pencarian barang"></div>
+
+        <label for="pricePerKg">Harga per kg (Rp)</label>
+        <input
+          id="pricePerKg"
+          name="pricePerKg"
+          type="text"
+          value="-"
+          readonly
+        >
+
+        <label for="money">Nominal uang (Rp)</label>
+        <input
+          id="money"
+          name="money"
+          type="text"
+          inputmode="numeric"
+          placeholder="Contoh: Rp 10.000"
+        >
+      </form>
+
+      <section class="result" aria-live="polite">
+        <h2>Hasil Perhitungan</h2>
+        <p class="line"><span>Barang</span><strong id="itemOutput">-</strong></p>
+        <p class="line"><span>Berat (kg)</span><strong id="kgOutput">0.000 kg</strong></p>
+      </section>
+
+      <p class="formula">Rumus: berat = uang / harga_per_kg</p>
+
+      <button type="button" id="openCrudModalBtn">Kelola Data Barang</button>
+    </section>
+  </main>
+
+  <div id="crudModal" class="modal" aria-hidden="true">
+    <div class="modalDialog" role="dialog" aria-modal="true" aria-labelledby="inventoryTitle">
+      <div class="modalHeader">
+        <h2 id="inventoryTitle">CRUD Data Barang</h2>
+        <button type="button" id="closeCrudModalBtn" class="iconBtn" aria-label="Tutup">x</button>
+      </div>
+
+      <form id="itemForm" class="form" autocomplete="off">
+        <input id="editItemId" type="hidden">
+
+        <label for="crudItemName">Nama barang</label>
+        <input id="crudItemName" type="text" placeholder="Contoh: Beras Premium" required>
+
+        <label for="crudItemPrice">Harga per kg (Rp)</label>
+        <input id="crudItemPrice" type="text" inputmode="numeric" placeholder="Contoh: Rp 28.000" required>
+
+        <div class="actions">
+          <button type="submit" id="saveItemBtn">Simpan Barang</button>
+          <button type="button" id="cancelEditBtn" class="ghost">Batal Edit</button>
+        </div>
+      </form>
+
+      <div class="tableWrap">
+        <table class="itemTable" aria-label="Daftar barang">
+          <thead>
+            <tr>
+              <th>Nama Barang</th>
+              <th>Harga/kg</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="itemTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
